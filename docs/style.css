@@ -383,3 +383,4 @@ a.inv:hover{box-shadow:0 10px 24px rgba(50,26,58,.1);color:var(--ink)}
 .inline-photo{margin:0 0 1rem}
 .inline-photo img{display:block;width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);border-radius:var(--radius)}
 @media (max-width:520px){.photo-pair{grid-template-columns:1fr}}
+.inline-photo.landscape img{aspect-ratio:auto;max-width:100%}
