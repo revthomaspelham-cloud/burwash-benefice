@@ -217,6 +217,7 @@ def _page(meta, body):
     wm = meta.get("wordmark")
     if THEME and wm:
         body = body.replace('<div class="page-head"><div class="wrap">', f'<div class="page-head has-wm"><div class="wrap"><p class="church-wm">{wm}</p>{TAGLINE}', 1)
+    robots_meta = '\n<meta name="robots" content="noindex, nofollow">' if meta.get("noindex") else ""
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -236,7 +237,7 @@ def _page(meta, body):
 <meta property="og:image" content="https://{DOMAIN}/{meta.get("share_image") or meta.get("image") or "images/weald-view.jpg"}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">{robots_meta}
 </head>
 <body class="{('theme-' + THEME) if THEME else ''}">
 <a class="skip" href="#main">Skip to content</a>
@@ -436,8 +437,11 @@ def build(with_redirects=True, out=None):
     # Soonest event first (by its last day shown); notices with no end date come after
     current = sorted((m for m in posts if is_current(m)), key=lambda m: (m.get("until") or "9999-12-31", m["date"]))
     latest = "".join(news_card(m) for m in current[:3])
+    hidden = {"404.html"}  # pages left out of the sitemap (meta 'noindex: yes')
     for p in sorted(list((SRC / "pages").glob("*.html")) + list((SRC / "pages").glob("*.md"))):
         meta, body = parse(p)
+        if meta.get("noindex"):
+            hidden.add(p.stem + ".html")
         meta["url"] = "" if p.stem == "index" else p.stem + ".html"
         body = body.replace("<!--LATEST_NEWS-->", latest).replace("<!--NEWS_BAR-->", news_bar(posts)).replace("<!--WA_BOX-->", WA_BOX)
         (OUT / (p.stem + ".html")).write_text(page(meta, body), encoding="utf-8")
@@ -468,7 +472,7 @@ def build(with_redirects=True, out=None):
         (OUT / ".nojekyll").write_text("")
         # sitemap.xml and robots.txt so search engines find every page
         today = datetime.date.today().isoformat()
-        urls = sorted(f.name for f in OUT.glob("*.html") if f.name not in ("404.html",))
+        urls = sorted(f.name for f in OUT.glob("*.html") if f.name not in hidden)
         locs = "".join(f"<url><loc>https://{DOMAIN}/{'' if u == 'index.html' else u}</loc><lastmod>{today}</lastmod></url>" for u in urls)
         (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + locs + "</urlset>\n", encoding="utf-8")
         (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n")

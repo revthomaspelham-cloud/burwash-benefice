@@ -384,3 +384,7 @@ a.inv:hover{box-shadow:0 10px 24px rgba(50,26,58,.1);color:var(--ink)}
 .inline-photo img{display:block;width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);border-radius:var(--radius)}
 @media (max-width:520px){.photo-pair{grid-template-columns:1fr}}
 .inline-photo.landscape img{aspect-ratio:auto;max-width:100%}
+/* Test-only pages (e.g. privacy page awaiting PCC approval) */
+.test-banner{background:#b3261e;color:#fff;padding:1rem 0;font-size:1.05rem;line-height:1.45}
+.test-banner strong{font-size:1.25rem;letter-spacing:.06em;display:block}
+.test-note{background:#fdecea;border:2px dashed #b3261e;border-radius:var(--radius);padding:.8rem 1rem;color:#7a1a14;margin:1rem 0}

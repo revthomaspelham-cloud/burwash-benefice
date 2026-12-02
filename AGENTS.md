@@ -125,7 +125,11 @@ For a refactor with no intended visual change, copy `docs/` before and diff afte
   published until all three PCCs approve**. When approved, the plan is to move
   `privacy.html` into `src/pages/`, add "Privacy & photo consent" under
   Safeguarding in `NAV`, and add "Join the electoral roll" to Get involved.
-  The drafts are not in this repo; ask Tom.
+  Since 2 Dec 2026 a TEST version is up at `privacy.html` (Tom asked, to show the
+  PCCs): red "NOT YET VALID" banner, `noindex: yes` (robots noindex + left out of the
+  sitemap), not in the menu, nothing links to it. Test answers in the two Google
+  Forms' sheets must be deleted before go-live. At go-live remove the banner,
+  the `.test-note` boxes, "(test)" on the buttons and `noindex`.
 - Parish safeguarding officers may be added to the contact form once they agree.
 
 ## To do (agreed with Tom for later; draft wording and check with him first)
