@@ -119,17 +119,11 @@ For a refactor with no intended visual change, copy `docs/` before and diff afte
 
 ## Pending, awaiting decisions by others
 
-- **Privacy / data protection section.** A privacy notice page (general notice, an
-  electoral roll notice at `#electoral-roll`, and a retention table at `#retention`),
-  a photo-consent form and an electoral roll form are prepared but **must not be
-  published until all three PCCs approve**. When approved, the plan is to move
-  `privacy.html` into `src/pages/`, add "Privacy & photo consent" under
-  Safeguarding in `NAV`, and add "Join the electoral roll" to Get involved.
-  Since 2 Dec 2026 a TEST version is up at `privacy.html` (Tom asked, to show the
-  PCCs): red "NOT YET VALID" banner, `noindex: yes` (robots noindex + left out of the
-  sitemap), not in the menu, nothing links to it. Test answers in the two Google
-  Forms' sheets must be deleted before go-live. At go-live remove the banner,
-  the `.test-note` boxes, "(test)" on the buttons and `noindex`.
+- **Privacy / data protection section: LIVE since 17 Dec 2026** (approved by all three PCCs,
+  adopted December 2026, review November 2027). `privacy.html` holds the general notice,
+  the electoral roll notice (`#electoral-roll`) and the retention table (`#retention`).
+  Menu: Safeguarding ▸ "Privacy & photo consent"; Get involved ▸ "Join the electoral roll".
+  Test answers were deleted from the forms and sheets at go-live.
 - Parish safeguarding officers may be added to the contact form once they agree.
 
 ## To do (agreed with Tom for later; draft wording and check with him first)
