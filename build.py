@@ -51,9 +51,13 @@ NAV = [
         ("Pastoral visiting", "get-involved.html#pastoral", "pastoral"),
         ("House groups", "get-involved.html#house-groups", "house-groups"),
         ("Toddler groups", "get-involved.html#toddlers", "toddlers"),
+        ("Join the electoral roll", "privacy.html#electoral-roll", "electoral-roll"),
     ]),
     ("What's on", "news.html", "news", []),
-    ("Safeguarding", "safeguarding.html", "safeguarding", []),
+    ("Safeguarding", "safeguarding.html", "safeguarding", [
+        ("Safeguarding", "safeguarding.html", "safeguarding"),
+        ("Privacy & photo consent", "privacy.html", "privacy"),
+    ]),
     ("Contact", "contact.html", "contact", []),
     ("Give", "give.html", "give", []),
 ]
