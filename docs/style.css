@@ -388,3 +388,14 @@ a.inv:hover{box-shadow:0 10px 24px rgba(50,26,58,.1);color:var(--ink)}
 .test-banner{background:#b3261e;color:#fff;padding:1rem 0;font-size:1.05rem;line-height:1.45}
 .test-banner strong{font-size:1.25rem;letter-spacing:.06em;display:block}
 .test-note{background:#fdecea;border:2px dashed #b3261e;border-radius:var(--radius);padding:.8rem 1rem;color:#7a1a14;margin:1rem 0}
+
+/* Privacy page: notices fold away until clicked */
+.notice{margin:1rem 0;border:1px solid var(--line);border-radius:14px;background:#fff}
+.notice summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem}
+.notice summary::-webkit-details-marker{display:none}
+.notice summary h2{margin:0;font-size:1.25rem}
+.notice summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--accent,#9768a9);flex:none}
+.notice[open] summary::after{content:"\2212"}
+.notice summary:hover{box-shadow:0 6px 18px rgba(0,0,0,.06);border-radius:14px}
+.notice-body{padding:0 1.25rem 1.25rem}
+.notice-body table{display:block;overflow-x:auto}

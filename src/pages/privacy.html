@@ -7,9 +7,12 @@ layout: raw
 <section class="block">
   <div class="wrap narrow prose">
     <p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSengTYs1eIagaxThC4iOAPKd-Ujic_hGmLDoZsPOMHX5XOj9g/viewform">Stay in touch &amp; photo consent form</a></p>
-    <p class="small">On this page: <a href="#general">General privacy notice</a> · <a href="#electoral-roll">Electoral roll privacy notice</a> · <a href="#retention">How long we keep things</a></p>
+    <p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfSDmwDdGJHynR7FIaqIq-CNnrNb3Bpu84hAYOCDT96nhSe-w/viewform">Apply to join the electoral roll</a></p>
+    <p class="small">Our privacy notices are below. Click a heading to open it.</p>
 
-    <h2 id="general">General privacy notice</h2>
+    <details class="notice" id="general">
+      <summary><h2>General privacy notice</h2></summary>
+      <div class="notice-body">
     <h3>Who we are</h3>
     <p>The benefice of Burwash, Burwash Weald and Etchingham is made up of three parishes, each with its own Parochial Church Council (PCC). The PCCs of St Bartholomew, Burwash; St Philip, Burwash Weald; and the Assumption of the Blessed Virgin &amp; St Nicholas, Etchingham are each a data controller for the personal information they hold. The Rector is also a data controller for information he holds as incumbent. We work together and share information under a written agreement, so this one notice covers all of us.</p>
     <p><strong>Data protection lead for all three parishes:</strong> the Rector, {{rector_name}}, <a href="mailto:{{rector_email}}">{{rector_email}}</a>, or through our <a href="contact.html">contact page</a>. Please contact him with any question or request about your information.</p>
@@ -61,9 +64,12 @@ layout: raw
 
     <h3>Complaints</h3>
     <p>If you are unhappy with how we have used your information, please talk to the Rector first. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a> or on 0303 123 1113.</p>
+      </div>
+    </details>
 
-    <h2 id="electoral-roll">Electoral roll privacy notice</h2>
-    <p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfSDmwDdGJHynR7FIaqIq-CNnrNb3Bpu84hAYOCDT96nhSe-w/viewform">Apply to join the electoral roll</a></p>
+    <details class="notice" id="electoral-roll">
+      <summary><h2>Electoral roll privacy notice</h2></summary>
+      <div class="notice-body">
     <h3>Who we are</h3>
     <p>Each parish's PCC is the data controller for its own church electoral roll. Questions: your parish's Electoral Roll Officer, or the Rector, who is data protection lead for all three parishes.</p>
     <h3>Why we hold your information</h3>
@@ -85,8 +91,12 @@ layout: raw
     <p>Applications are kept until the next new roll is prepared (every six years; next in 2031), then deleted. Each published roll is kept with the PCC's records.</p>
     <h3>Your rights</h3>
     <p>You can ask for a copy of what we hold, ask us to correct it, or ask to come off the roll at any time. Complaints: the Rector first, then the Information Commissioner's Office as above.</p>
+      </div>
+    </details>
 
-    <h2 id="retention">How long we keep things</h2>
+    <details class="notice" id="retention">
+      <summary><h2>How long we keep things</h2></summary>
+      <div class="notice-body">
     <table>
       <thead><tr><th>Record</th><th>How long we keep it</th><th>Then</th></tr></thead>
       <tbody>
@@ -105,6 +115,13 @@ layout: raw
         <tr><td>Safeguarding records</td><td>As set out in Church of England safeguarding guidance</td><td>Held securely by the Rector and Parish Safeguarding Officers</td></tr>
       </tbody>
     </table>
+      </div>
+    </details>
+
     <p class="small">Adopted by each PCC in December 2026. Review: November 2027.</p>
   </div>
 </section>
+<script>
+(function(){function o(){var h=location.hash.slice(1);if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}
+window.addEventListener("hashchange",o);o();})();
+</script>
