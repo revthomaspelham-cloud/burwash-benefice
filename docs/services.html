@@ -38,6 +38,12 @@
       <div class="week this-sunday-card"></div>
       <p class="small">At festivals and special services this can change, so please check <a href="news.html">What's on</a> and the <a href="#calendar">calendar</a> below.</p>
     </div>
+    <!-- One-off Sundays: a list here replaces the monthly pattern in the "This Sunday" box on that date. Delete it afterwards. -->
+    <ul data-sunday="2027-01-03" data-title="Epiphany Sunday" hidden>
+      <li><span class="t">9.15am</span><span>BCP Holy Communion<br><em>Etchingham</em></span></li>
+      <li><span class="t">10.30am</span><span>Parish Communion<br><em>St Bartholomew's, Burwash</em></span></li>
+      <li><span class="t">4.30pm</span><span><strong>Christingle</strong>, for all the family. There is no 10.30am service at St Philip's this week<br><em>St Philip's, Burwash Weald</em></span></li>
+    </ul>
     <div class="wa-box"><div><h3>Weekly news on WhatsApp</h3><p>Join our WhatsApp community to get each week's services and events straight to your phone.</p></div><a class="btn wa-btn" href="https://chat.whatsapp.com/Hnf8zILV8Rk8XnDT7AK2zu">Join on WhatsApp</a></div>
     <details class="find-details pattern-details" id="pattern">
       <summary><span class="find-title">Our full monthly pattern</span><span class="find-sub">Which services happen on the 1st, 2nd, 3rd, 4th and 5th Sundays of the month.</span><span class="find-toggle" aria-hidden="true"></span></summary>
@@ -45,7 +51,7 @@
       <div class="week" data-week="1">
         <h3>1st Sunday</h3>
         <ul>
-          <li><span class="t">9.30am</span><span>BCP Holy Communion<br><em>Etchingham</em></span></li>
+          <li><span class="t">9.15am</span><span>BCP Holy Communion<br><em>Etchingham</em></span></li>
           <li><span class="t">10.30am</span><span>Parish Communion<br><em>St Bartholomew's, Burwash</em></span></li>
           <li><span class="t">10.30am</span><span>Morning Praise<br><em>St Philip's, Burwash Weald</em></span></li>
           <li><span class="t">4.30pm</span><span>BCP Evensong<br><em>St Bartholomew's, Burwash</em></span></li>
@@ -54,7 +60,7 @@
       <div class="week" data-week="2">
         <h3>2nd Sunday</h3>
         <ul>
-          <li><span class="t">9.30am</span><span>Morning Prayer<br><em>St Bartholomew's, Burwash</em></span></li>
+          <li><span class="t">9.15am</span><span>Morning Prayer<br><em>St Bartholomew's, Burwash</em></span></li>
           <li><span class="t">10.30am</span><span><strong>Benefice Communion</strong>, a traditional service with hymns and Sunday School, for all three parishes<br><em>St Philip's or Etchingham</em></span></li>
           <li><span class="t">4.30pm</span><span>Praise@thePavilion <em>(Burwash Common Pavilion)</em> or Candlelit Compline <em>(Etchingham)</em>, in alternate months</span></li>
         </ul>
@@ -62,7 +68,7 @@
       <div class="week" data-week="3">
         <h3>3rd Sunday</h3>
         <ul>
-          <li><span class="t">9.30am</span><span>BCP Holy Communion (said)<br><em>St Bartholomew's, Burwash</em></span></li>
+          <li><span class="t">9.15am</span><span>BCP Holy Communion (said)<br><em>St Bartholomew's, Burwash</em></span></li>
           <li><span class="t">10.30am</span><span>Parish Communion<br><em>Etchingham</em></span></li>
           <li><span class="t">10.30am</span><span>Parish Communion<br><em>St Philip's, Burwash Weald</em></span></li>
           <li><span class="t">4.30pm</span><span>Evening Prayer<br><em>St Bartholomew's, Burwash</em></span></li>
@@ -71,7 +77,7 @@
       <div class="week" data-week="4">
         <h3>4th Sunday</h3>
         <ul>
-          <li><span class="t">9.30am</span><span>Matins<br><em>Etchingham</em></span></li>
+          <li><span class="t">9.15am</span><span>Matins<br><em>Etchingham</em></span></li>
           <li><span class="t">10.30am</span><span><strong>Benefice Family Communion</strong> with Sunday School, for all three parishes<br><em>St Bartholomew's, Burwash</em></span></li>
           <li><span class="t">4.30pm</span><span>Evening Prayer<br><em>St Philip's, Burwash Weald</em></span></li>
         </ul>
@@ -126,12 +132,16 @@
   var isToday=d.getDay()===0;
   d.setDate(d.getDate()+((7-d.getDay())%7));
   var n=Math.ceil(d.getDate()/7);
-  var src=document.querySelector('.pattern .week[data-week="'+n+'"] ul'); if(!src) return;
+  var iso=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  var special=document.querySelector('ul[data-sunday="'+iso+'"]');
+  var src=special||document.querySelector('.pattern .week[data-week="'+n+'"] ul'); if(!src) return;
   var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
   var ord=['','1st','2nd','3rd','4th','5th'][n];
   document.getElementById('this-sunday-title').textContent=(isToday?'Today, Sunday ':'This Sunday, ')+d.getDate()+' '+months[d.getMonth()];
   var card=box.querySelector('.this-sunday-card');
-  card.innerHTML='<h3>'+ord+' Sunday of the month</h3>'; card.appendChild(src.cloneNode(true));
+  var list=src.cloneNode(true); list.hidden=false;
+  card.innerHTML='<h3></h3>'; card.firstChild.textContent=special?special.getAttribute('data-title'):ord+' Sunday of the month';
+  card.appendChild(list);
   box.hidden=false;
 })();
 </script>

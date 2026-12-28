@@ -36,7 +36,7 @@ Advent and Christmas are a wonderful time to come to church, whether you're with
 
 <ul class="event-list">
 <li><span class="d">Sun 27 Dec, 10.30am</span><span><strong>United Benefice Parish Communion</strong><br/><em>St Bartholomew's, Burwash</em></span></li>
-<li><span class="d">Sun 3 Jan, 4.30pm</span><span><strong>Christingle</strong><br/><em>St Philip's, Burwash Weald</em></span></li>
+<li><span class="d">Sun 3 Jan, 4.30pm</span><span><strong>Christingle</strong> (there is no 10.30am service at St Philip's that day)<br/><em>St Philip's, Burwash Weald</em></span></li>
 </ul>
 
 The [Christmas Tree Festival](news-2026-11-10-christmas-tree-festival.html) will be at St Bartholomew's from 28 November to 2 December. You'll find every service on our [calendar](services.html#calendar).
